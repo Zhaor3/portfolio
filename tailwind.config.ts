@@ -1,50 +1,40 @@
 import type { Config } from 'tailwindcss';
 
+/**
+ * Colours are semantic aliases that resolve through CSS variables set by the
+ * nearest `[data-plate]` ancestor (graphite / aluminum / signal), so a
+ * component never needs to know which plate it is sitting on.
+ * See src/app/globals.css.
+ */
 const config: Config = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
-  darkMode: 'class',
+  content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      colors: {
+        bg: 'var(--bg)',
+        surface: 'var(--surface)',
+        raised: 'var(--raised)',
+        line: 'var(--line)',
+        'line-strong': 'var(--line-strong)',
+        t1: 'var(--text-1)',
+        t2: 'var(--text-2)',
+        t3: 'var(--text-3)',
+        /** Active / emphasis colour that is always legible as text on the current plate. */
+        mark: 'var(--mark)',
+        /** The one accent. On aluminum use it as a fill only, never as text. */
+        signal: 'var(--signal)',
+        ink: 'var(--signal-ink)',
+      },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
-      animation: {
-        'aurora-1': 'aurora1 22s ease-in-out infinite',
-        'aurora-2': 'aurora2 28s ease-in-out infinite',
-        'aurora-3': 'aurora3 26s ease-in-out infinite',
-        'aurora-4': 'aurora4 30s ease-in-out infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'shimmer': 'shimmer 3s ease-in-out infinite',
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        inout: 'cubic-bezier(0.76, 0, 0.24, 1)',
       },
-      keyframes: {
-        aurora1: {
-          '0%, 100%': { transform: 'translate(0%, 0%) scale(1)' },
-          '50%': { transform: 'translate(20%, 15%) scale(1.15)' },
-        },
-        aurora2: {
-          '0%, 100%': { transform: 'translate(0%, 0%) scale(1.1)' },
-          '50%': { transform: 'translate(-15%, 25%) scale(0.95)' },
-        },
-        aurora3: {
-          '0%, 100%': { transform: 'translate(0%, 0%) scale(1)' },
-          '50%': { transform: 'translate(25%, -20%) scale(1.2)' },
-        },
-        aurora4: {
-          '0%, 100%': { transform: 'translate(0%, 0%) scale(1.05)' },
-          '50%': { transform: 'translate(-20%, -15%) scale(0.9)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        shimmer: {
-          '0%, 100%': { opacity: '0.4' },
-          '50%': { opacity: '0.8' },
-        },
+      spacing: {
+        bar: 'var(--bar-h)',
       },
     },
   },

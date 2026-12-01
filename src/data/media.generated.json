@@ -1,0 +1,814 @@
+{
+  "beamng-ros2/hero.png": {
+    "w": 2866,
+    "h": 1790,
+    "color": "#081818",
+    "v": [
+      [
+        640,
+        "beamng-ros2/hero-640.webp"
+      ],
+      [
+        1280,
+        "beamng-ros2/hero-1280.webp"
+      ],
+      [
+        2000,
+        "beamng-ros2/hero-2000.webp"
+      ]
+    ]
+  },
+  "beamng-ros2/mpc-horizon.png": {
+    "w": 2212,
+    "h": 1800,
+    "color": "#f8f8f8",
+    "v": [
+      [
+        640,
+        "beamng-ros2/mpc-horizon-640.webp"
+      ],
+      [
+        1280,
+        "beamng-ros2/mpc-horizon-1280.webp"
+      ],
+      [
+        2000,
+        "beamng-ros2/mpc-horizon-2000.webp"
+      ]
+    ]
+  },
+  "beamng-ros2/sim-plotjuggler.webp": {
+    "w": 2400,
+    "h": 1500,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "beamng-ros2/sim-plotjuggler-640.webp"
+      ],
+      [
+        1280,
+        "beamng-ros2/sim-plotjuggler-1280.webp"
+      ],
+      [
+        2000,
+        "beamng-ros2/sim-plotjuggler-2000.webp"
+      ]
+    ]
+  },
+  "biped/lqr-bode.png": {
+    "w": 975,
+    "h": 780,
+    "color": "#f8f8f8",
+    "v": [
+      [
+        640,
+        "biped/lqr-bode-640.webp"
+      ],
+      [
+        975,
+        "biped/lqr-bode-975.webp"
+      ]
+    ]
+  },
+  "biped/push-recovery.png": {
+    "w": 960,
+    "h": 1020,
+    "color": "#f8f8f8",
+    "v": [
+      [
+        640,
+        "biped/push-recovery-640.webp"
+      ],
+      [
+        960,
+        "biped/push-recovery-960.webp"
+      ]
+    ]
+  },
+  "biped/sim-balance.png": {
+    "w": 960,
+    "h": 540,
+    "color": "#282838",
+    "v": [
+      [
+        640,
+        "biped/sim-balance-640.webp"
+      ],
+      [
+        960,
+        "biped/sim-balance-960.webp"
+      ]
+    ]
+  },
+  "biped/sim-model.png": {
+    "w": 960,
+    "h": 540,
+    "color": "#c8c8c8",
+    "v": [
+      [
+        640,
+        "biped/sim-model-640.webp"
+      ],
+      [
+        960,
+        "biped/sim-model-960.webp"
+      ]
+    ]
+  },
+  "brz/engine-bay.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#282838",
+    "v": [
+      [
+        640,
+        "brz/engine-bay-640.webp"
+      ],
+      [
+        1280,
+        "brz/engine-bay-1280.webp"
+      ],
+      [
+        1707,
+        "brz/engine-bay-1707.webp"
+      ]
+    ]
+  },
+  "brz/night-garage.jpg": {
+    "w": 1279,
+    "h": 2276,
+    "color": "#787868",
+    "v": [
+      [
+        640,
+        "brz/night-garage-640.webp"
+      ],
+      [
+        1279,
+        "brz/night-garage-1279.webp"
+      ]
+    ]
+  },
+  "canam-brake/actuator-closeup.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "canam-brake/actuator-closeup-640.webp"
+      ],
+      [
+        1280,
+        "canam-brake/actuator-closeup-1280.webp"
+      ],
+      [
+        1707,
+        "canam-brake/actuator-closeup-1707.webp"
+      ]
+    ]
+  },
+  "canam-brake/actuator-installed.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#383838",
+    "v": [
+      [
+        640,
+        "canam-brake/actuator-installed-640.webp"
+      ],
+      [
+        1280,
+        "canam-brake/actuator-installed-1280.webp"
+      ],
+      [
+        1707,
+        "canam-brake/actuator-installed-1707.webp"
+      ]
+    ]
+  },
+  "canam-brake/hero.jpg": {
+    "w": 1280,
+    "h": 1707,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "canam-brake/hero-640.webp"
+      ],
+      [
+        1280,
+        "canam-brake/hero-1280.webp"
+      ]
+    ]
+  },
+  "canam-brake/pedal-mount.jpg": {
+    "w": 1702,
+    "h": 1276,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "canam-brake/pedal-mount-640.webp"
+      ],
+      [
+        1280,
+        "canam-brake/pedal-mount-1280.webp"
+      ],
+      [
+        1702,
+        "canam-brake/pedal-mount-1702.webp"
+      ]
+    ]
+  },
+  "canam-wheel-speed/installed.jpg": {
+    "w": 960,
+    "h": 1280,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "canam-wheel-speed/installed-640.webp"
+      ],
+      [
+        960,
+        "canam-wheel-speed/installed-960.webp"
+      ]
+    ]
+  },
+  "canam-wheel-speed/sensor-parts.jpg": {
+    "w": 1280,
+    "h": 1707,
+    "color": "#b8a888",
+    "v": [
+      [
+        640,
+        "canam-wheel-speed/sensor-parts-640.webp"
+      ],
+      [
+        1280,
+        "canam-wheel-speed/sensor-parts-1280.webp"
+      ]
+    ]
+  },
+  "capstone-dispenser/dashboard.png": {
+    "w": 2880,
+    "h": 1704,
+    "color": "#f8e8e8",
+    "v": [
+      [
+        640,
+        "capstone-dispenser/dashboard-640.webp"
+      ],
+      [
+        1280,
+        "capstone-dispenser/dashboard-1280.webp"
+      ],
+      [
+        2000,
+        "capstone-dispenser/dashboard-2000.webp"
+      ]
+    ]
+  },
+  "capstone-dispenser/staff-controls.png": {
+    "w": 2880,
+    "h": 1704,
+    "color": "#f8f8f8",
+    "v": [
+      [
+        640,
+        "capstone-dispenser/staff-controls-640.webp"
+      ],
+      [
+        1280,
+        "capstone-dispenser/staff-controls-1280.webp"
+      ],
+      [
+        2000,
+        "capstone-dispenser/staff-controls-2000.webp"
+      ]
+    ]
+  },
+  "capstone-dispenser/student-dispense.png": {
+    "w": 2880,
+    "h": 1704,
+    "color": "#f8f8f8",
+    "v": [
+      [
+        640,
+        "capstone-dispenser/student-dispense-640.webp"
+      ],
+      [
+        1280,
+        "capstone-dispenser/student-dispense-1280.webp"
+      ],
+      [
+        2000,
+        "capstone-dispenser/student-dispense-2000.webp"
+      ]
+    ]
+  },
+  "capstone-dispenser/student-return.png": {
+    "w": 2880,
+    "h": 1704,
+    "color": "#f8f8f8",
+    "v": [
+      [
+        640,
+        "capstone-dispenser/student-return-640.webp"
+      ],
+      [
+        1280,
+        "capstone-dispenser/student-return-1280.webp"
+      ],
+      [
+        2000,
+        "capstone-dispenser/student-return-2000.webp"
+      ]
+    ]
+  },
+  "capstone-dispenser/worker-return.png": {
+    "w": 2880,
+    "h": 1704,
+    "color": "#f8f8f8",
+    "v": [
+      [
+        640,
+        "capstone-dispenser/worker-return-640.webp"
+      ],
+      [
+        1280,
+        "capstone-dispenser/worker-return-1280.webp"
+      ],
+      [
+        2000,
+        "capstone-dispenser/worker-return-2000.webp"
+      ]
+    ]
+  },
+  "civic-type-r/driveway-wide.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#989898",
+    "v": [
+      [
+        640,
+        "civic-type-r/driveway-wide-640.webp"
+      ],
+      [
+        1280,
+        "civic-type-r/driveway-wide-1280.webp"
+      ],
+      [
+        1707,
+        "civic-type-r/driveway-wide-1707.webp"
+      ]
+    ]
+  },
+  "civic-type-r/hero.jpg": {
+    "w": 1706,
+    "h": 1278,
+    "color": "#989898",
+    "v": [
+      [
+        640,
+        "civic-type-r/hero-640.webp"
+      ],
+      [
+        1280,
+        "civic-type-r/hero-1280.webp"
+      ],
+      [
+        1706,
+        "civic-type-r/hero-1706.webp"
+      ]
+    ]
+  },
+  "cycloidal-gearbox/hero.jpg": {
+    "w": 1702,
+    "h": 1276,
+    "color": "#989888",
+    "v": [
+      [
+        640,
+        "cycloidal-gearbox/hero-640.webp"
+      ],
+      [
+        1280,
+        "cycloidal-gearbox/hero-1280.webp"
+      ],
+      [
+        1702,
+        "cycloidal-gearbox/hero-1702.webp"
+      ]
+    ]
+  },
+  "daytradeagents/banner.png": {
+    "w": 1000,
+    "h": 340,
+    "color": "#081828",
+    "v": [
+      [
+        640,
+        "daytradeagents/banner-640.webp"
+      ],
+      [
+        1000,
+        "daytradeagents/banner-1000.webp"
+      ]
+    ]
+  },
+  "daytradeagents/chart_preview.png": {
+    "w": 1732,
+    "h": 1055,
+    "color": "#182838",
+    "v": [
+      [
+        640,
+        "daytradeagents/chart_preview-640.webp"
+      ],
+      [
+        1280,
+        "daytradeagents/chart_preview-1280.webp"
+      ],
+      [
+        1732,
+        "daytradeagents/chart_preview-1732.webp"
+      ]
+    ]
+  },
+  "daytradeagents/telegram_demo.png": {
+    "w": 440,
+    "h": 2255,
+    "color": "#182838",
+    "v": [
+      [
+        440,
+        "daytradeagents/telegram_demo-440.webp"
+      ]
+    ]
+  },
+  "geoagent/cli-demo.png": {
+    "w": 1560,
+    "h": 1884,
+    "color": "#081818",
+    "v": [
+      [
+        640,
+        "geoagent/cli-demo-640.webp"
+      ],
+      [
+        1560,
+        "geoagent/cli-demo-1560.webp"
+      ]
+    ]
+  },
+  "geoagent/pipeline.png": {
+    "w": 1600,
+    "h": 1840,
+    "color": "#081818",
+    "v": [
+      [
+        640,
+        "geoagent/pipeline-640.webp"
+      ],
+      [
+        1280,
+        "geoagent/pipeline-1280.webp"
+      ],
+      [
+        1600,
+        "geoagent/pipeline-1600.webp"
+      ]
+    ]
+  },
+  "geoagent/telegram-bot-demo.png": {
+    "w": 1000,
+    "h": 2700,
+    "color": "#182838",
+    "v": [
+      [
+        640,
+        "geoagent/telegram-bot-demo-640.webp"
+      ],
+      [
+        1000,
+        "geoagent/telegram-bot-demo-1000.webp"
+      ]
+    ]
+  },
+  "heartbeat-sensor/hero.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#585858",
+    "v": [
+      [
+        640,
+        "heartbeat-sensor/hero-640.webp"
+      ],
+      [
+        1280,
+        "heartbeat-sensor/hero-1280.webp"
+      ],
+      [
+        1707,
+        "heartbeat-sensor/hero-1707.webp"
+      ]
+    ]
+  },
+  "heartbeat-sensor/top-angle.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#383838",
+    "v": [
+      [
+        640,
+        "heartbeat-sensor/top-angle-640.webp"
+      ],
+      [
+        1280,
+        "heartbeat-sensor/top-angle-1280.webp"
+      ],
+      [
+        1707,
+        "heartbeat-sensor/top-angle-1707.webp"
+      ]
+    ]
+  },
+  "leaf-vacuum/hero.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#383838",
+    "v": [
+      [
+        640,
+        "leaf-vacuum/hero-640.webp"
+      ],
+      [
+        1280,
+        "leaf-vacuum/hero-1280.webp"
+      ],
+      [
+        1707,
+        "leaf-vacuum/hero-1707.webp"
+      ]
+    ]
+  },
+  "miata-na/hero.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#686868",
+    "v": [
+      [
+        640,
+        "miata-na/hero-640.webp"
+      ],
+      [
+        1280,
+        "miata-na/hero-1280.webp"
+      ],
+      [
+        1707,
+        "miata-na/hero-1707.webp"
+      ]
+    ]
+  },
+  "mx5-1993/flatbed-arrival.jpg": {
+    "w": 1200,
+    "h": 1600,
+    "color": "#080818",
+    "v": [
+      [
+        640,
+        "mx5-1993/flatbed-arrival-640.webp"
+      ],
+      [
+        1200,
+        "mx5-1993/flatbed-arrival-1200.webp"
+      ]
+    ]
+  },
+  "mx5-1993/welding.jpg": {
+    "w": 1600,
+    "h": 900,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "mx5-1993/welding-640.webp"
+      ],
+      [
+        1280,
+        "mx5-1993/welding-1280.webp"
+      ],
+      [
+        1600,
+        "mx5-1993/welding-1600.webp"
+      ]
+    ]
+  },
+  "robotic-arm/arm-side.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#d8c8b8",
+    "v": [
+      [
+        640,
+        "robotic-arm/arm-side-640.webp"
+      ],
+      [
+        1280,
+        "robotic-arm/arm-side-1280.webp"
+      ],
+      [
+        1707,
+        "robotic-arm/arm-side-1707.webp"
+      ]
+    ]
+  },
+  "robotic-arm/mounted.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#d8c8b8",
+    "v": [
+      [
+        640,
+        "robotic-arm/mounted-640.webp"
+      ],
+      [
+        1280,
+        "robotic-arm/mounted-1280.webp"
+      ],
+      [
+        1707,
+        "robotic-arm/mounted-1707.webp"
+      ]
+    ]
+  },
+  "s500-w140/driveway-front.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "s500-w140/driveway-front-640.webp"
+      ],
+      [
+        1280,
+        "s500-w140/driveway-front-1280.webp"
+      ],
+      [
+        1707,
+        "s500-w140/driveway-front-1707.webp"
+      ]
+    ]
+  },
+  "s500-w140/garage.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#c8c8b8",
+    "v": [
+      [
+        640,
+        "s500-w140/garage-640.webp"
+      ],
+      [
+        1280,
+        "s500-w140/garage-1280.webp"
+      ],
+      [
+        1707,
+        "s500-w140/garage-1707.webp"
+      ]
+    ]
+  },
+  "s500-w140/grille-swap.jpg": {
+    "w": 1707,
+    "h": 1280,
+    "color": "#989898",
+    "v": [
+      [
+        640,
+        "s500-w140/grille-swap-640.webp"
+      ],
+      [
+        1280,
+        "s500-w140/grille-swap-1280.webp"
+      ],
+      [
+        1707,
+        "s500-w140/grille-swap-1707.webp"
+      ]
+    ]
+  },
+  "tokenjar/hero.webp": {
+    "w": 1536,
+    "h": 1024,
+    "color": "#181818",
+    "v": [
+      [
+        640,
+        "tokenjar/hero-640.webp"
+      ],
+      [
+        1536,
+        "tokenjar/hero-1536.webp"
+      ]
+    ]
+  },
+  "tokenjar/product-angle.png": {
+    "w": 1536,
+    "h": 1024,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "tokenjar/product-angle-640.webp"
+      ],
+      [
+        1536,
+        "tokenjar/product-angle-1536.webp"
+      ]
+    ]
+  },
+  "tokenjar/screen-claude.png": {
+    "w": 640,
+    "h": 480,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "tokenjar/screen-claude-640.webp"
+      ]
+    ]
+  },
+  "tokenjar/screen-openai.png": {
+    "w": 640,
+    "h": 480,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "tokenjar/screen-openai-640.webp"
+      ]
+    ]
+  },
+  "tokenjar/screen-plan.png": {
+    "w": 640,
+    "h": 480,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "tokenjar/screen-plan-640.webp"
+      ]
+    ]
+  },
+  "voron/voron-1.jpg": {
+    "w": 1280,
+    "h": 1707,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "voron/voron-1-640.webp"
+      ],
+      [
+        1280,
+        "voron/voron-1-1280.webp"
+      ]
+    ]
+  },
+  "voron/voron-2.jpg": {
+    "w": 1280,
+    "h": 1707,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "voron/voron-2-640.webp"
+      ],
+      [
+        1280,
+        "voron/voron-2-1280.webp"
+      ]
+    ]
+  },
+  "voron/voron-3.jpg": {
+    "w": 1280,
+    "h": 1707,
+    "color": "#080808",
+    "v": [
+      [
+        640,
+        "voron/voron-3-640.webp"
+      ],
+      [
+        1280,
+        "voron/voron-3-1280.webp"
+      ]
+    ]
+  }
+}

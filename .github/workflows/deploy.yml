@@ -1,13 +1,11 @@
-# Deploy Next.js static export to GitHub Pages
+# Build the Next.js static export and deploy it to GitHub Pages.
 #
-# Expected repo setup:
-#   1. Repo name is used as the base path (e.g. github.com/<user>/portfolio → /portfolio).
-#      This workflow derives it automatically from GITHUB_REPOSITORY.
-#   2. In repo Settings → Pages, set "Source" to "GitHub Actions".
-#   3. Push to `main` — this workflow builds and deploys.
+# Only pushes to `main` deploy. Work on a branch (and preview it locally with
+# `npm run dev`) until a change is ready to go public.
 #
-# For a user/organization site (repo named <user>.github.io), set
-# NEXT_PUBLIC_BASE_PATH to an empty string in the build step.
+# Repo setup: Settings → Pages → Source = "GitHub Actions".
+# The base path (/portfolio) is derived from the repository name below and
+# reaches the app as NEXT_PUBLIC_BASE_PATH (see next.config.js, src/lib/paths.ts).
 
 name: Deploy to GitHub Pages
 
@@ -16,7 +14,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Prevent two deploys running at the same time
+# Never run two deploys at once; let an in-flight deploy finish.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -31,12 +29,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -52,6 +50,9 @@ jobs:
             echo "path=/$REPO_NAME" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.basepath.outputs.path }}
@@ -61,10 +62,10 @@ jobs:
         run: touch out/.nojekyll
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: out
 
@@ -77,4 +78,4 @@ jobs:
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
