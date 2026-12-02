@@ -26,6 +26,7 @@ Everything a visitor reads lives in `src/data/`. Components compute counts, date
 | `experience.ts`, `education.ts` | Roles and degrees. `start` / `end` (`YYYY-MM`) drive the time axis |
 | `skills.ts` | Skill groups; counts are derived from project tags and role skills |
 | `vehicles.ts` | The garage |
+| `carProfiles.ts` | Side-profile line drawings of the garage cars, in millimetres so they share one scale, keyed by vehicle id |
 | `sections.ts` | Section order, used by the nav and the scroll ruler |
 
 Only link repositories that are public. A link to a private repo is a 404 for visitors.

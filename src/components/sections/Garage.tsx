@@ -9,13 +9,22 @@ import {
   type FocusEvent,
   type UIEvent,
 } from 'react';
-import { m, useMotionValue, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
+import {
+  m,
+  useMotionValue,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import CarProfile, { CAR_GAP } from '@/components/figures/CarProfile';
 import { InspectorLink } from '@/components/inspector/InspectorContext';
 import Frame from '@/components/ui/Frame';
 import MaskText from '@/components/ui/MaskText';
 import Reveal from '@/components/ui/Reveal';
 import Seam from '@/components/ui/Seam';
+import { carProfile, type CarProfile as Profile } from '@/data/carProfiles';
 import { section } from '@/data/sections';
 import { vehicles, type Vehicle } from '@/data/vehicles';
 import { scrollToTarget } from '@/lib/scroll';
@@ -27,24 +36,26 @@ import { scrollToTarget } from '@/lib/scroll';
 const PIN_QUERY =
   '(min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)';
 
+/** A car without a drawing still needs a bay: give it an average car's length, in mm. */
+const FALLBACK_LENGTH = 4300;
+const lengths = vehicles.map((vehicle) => carProfile(vehicle.id)?.length ?? FALLBACK_LENGTH);
+const LONGEST_BAY = Math.max(...lengths) + CAR_GAP;
+
 /**
  * Lengths both layouts share, set once on the section.
  *
  *  --gutter    left edge of `.shell`, for rows that span the full width
- *  --card-pin  card width on the pinned track: 34vw, at least 420px, but never
- *              so wide that the 4:3 photo plus caption outgrows the pinned
- *              area (26rem is the header, the caption and the readout)
- *  --tail      room after the last card so it can travel to the left third
+ *  --mm-pin    one millimetre of car on the pinned track, as a length. Every
+ *              bay is its car's length plus one fixed gap at this scale, so
+ *              the cars are all drawn to one scale with equal space between
+ *              them.
+ *  --mm-strip  the same for the strip: the longest bay is 90vw (480px at most)
  */
 const LENGTHS = {
   '--gutter': 'max(var(--shell-pad), calc((100% - 90rem) / 2 + var(--shell-pad)))',
-  '--card-pin':
-    'min(max(26.25rem, 34vw), max(20rem, calc((100svh - var(--bar-h) - 26rem) * 4 / 3)))',
-  '--tail': 'max(var(--gutter), calc(66.667vw - var(--card-pin)))',
+  '--mm-pin': 'calc(min(max(30rem, 42vw), 44rem) / 5460)',
+  '--mm-strip': `calc(min(90vw, 30rem) / ${LONGEST_BAY})`,
 } as CSSProperties;
-
-/** Strip: 82vw up to 420px. Pinned: 34vw, never below 420px. */
-const SIZES = '(min-width: 1236px) 34vw, (min-width: 513px) 420px, 82vw';
 
 /**
  * Share of a card inside the strip for it to count as whole, or as half in
@@ -93,6 +104,16 @@ export default function Garage() {
   );
   const x = useTransform<number, number>([progress, travel], ([p, t]) => -p * t);
 
+  /**
+   * How far the cars have moved to the left, in px: the pinned track's own
+   * travel, or the strip's scroll position. The drawings turn their wheels by
+   * exactly this distance.
+   */
+  const roll = useMotionValue(0);
+  useMotionValueEvent(x, 'change', (latest) => {
+    if (pinned) roll.set(-latest);
+  });
+
   const showIndex = useCallback((i: number) => {
     if (i === shown.current || !countRef.current) return;
     shown.current = i;
@@ -129,8 +150,9 @@ export default function Garage() {
     return () => observer.disconnect();
   }, [pinned, travel]);
 
-  // Pinned: the readout is the card nearest a line that glides from the
-  // gutter (first card) to the left third (last card) as the track travels.
+  // Pinned: the track starts with the first car's nose on the left gutter and
+  // ends with the last car's tail on the right one. The readout counts evenly
+  // through the cars between those two ends.
   useMotionValueEvent(progress, 'change', (latest) => {
     if (pinned) showIndex(Math.round(latest * (total - 1)));
   });
@@ -247,31 +269,42 @@ export default function Garage() {
               ref={trackRef}
               id="garage-track"
               style={{ x }}
+              onScroll={pinned ? undefined : (event) => roll.set(event.currentTarget.scrollLeft)}
               // Sideways gestures over the strip belong to the strip, not to Lenis.
               data-lenis-prevent-horizontal={pinned ? undefined : ''}
               className={
                 pinned
-                  ? 'relative flex w-max flex-none gap-6 pl-[var(--gutter)] pr-[var(--tail)]'
+                  ? // No gap between bays: each drawing's ground line spans its bay, so
+                    // with the bays touching the cars stand on one continuous line.
+                    'relative flex w-max flex-none px-[var(--gutter)]'
                   : // The vertical padding keeps focus rings inside the scroller's clip.
-                    'no-scrollbar relative -my-2 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto overscroll-x-contain px-[var(--gutter)] py-2'
+                    'no-scrollbar relative -my-2 flex snap-x snap-mandatory scroll-px-[var(--gutter)] overflow-x-auto overscroll-x-contain px-[var(--gutter)] py-2'
               }
             >
-              {vehicles.map((vehicle, i) => (
-                <li
-                  key={vehicle.id}
-                  className={
-                    pinned
-                      ? 'w-[var(--card-pin)] flex-none'
-                      : 'w-[82vw] max-w-[26.25rem] flex-none snap-start'
-                  }
-                >
-                  <Card
-                    vehicle={vehicle}
-                    position={`${pad(i + 1)} / ${pad(total)}`}
-                    onFocus={revealCard}
-                  />
-                </li>
-              ))}
+              {vehicles.map((vehicle, i) => {
+                // The pinned track stops with its last car's tail on the gutter,
+                // so that car needs no clear ground behind it.
+                const gap = pinned && i === total - 1 ? 0 : CAR_GAP;
+                return (
+                  <li
+                    key={vehicle.id}
+                    className={pinned ? 'flex-none' : 'flex-none snap-start'}
+                    style={{
+                      width: `calc(var(${pinned ? '--mm-pin' : '--mm-strip'}) * ${lengths[i] + gap})`,
+                    }}
+                  >
+                    <Card
+                      vehicle={vehicle}
+                      profile={carProfile(vehicle.id)}
+                      gap={gap}
+                      stacked={!pinned}
+                      position={`${pad(i + 1)} / ${pad(total)}`}
+                      roll={roll}
+                      onFocus={revealCard}
+                    />
+                  </li>
+                );
+              })}
             </m.ul>
           </Reveal>
 
@@ -327,12 +360,25 @@ function keepStill(event: UIEvent<HTMLDivElement>) {
 
 type CardProps = {
   vehicle: Vehicle;
+  profile: Profile | undefined;
+  /** Clear ground behind the car, in mm. */
+  gap: number;
+  /** Narrow bays (the phone strip): the photo goes under the text, not beside it. */
+  stacked: boolean;
   /** "02 / 05" */
   position: string;
+  roll: MotionValue<number>;
   onFocus: (event: FocusEvent<HTMLAnchorElement>) => void;
 };
 
-function Card({ vehicle, position, onFocus }: CardProps) {
+const mm = (value: number) => value.toLocaleString('en-US');
+
+/**
+ * One bay: the car as a side elevation, to scale, with its wheelbase marked;
+ * then the name and notes, with one small photo. The photos themselves are a
+ * click away in the Inspector.
+ */
+function Card({ vehicle, profile, gap, stacked, position, roll, onFocus }: CardProps) {
   const photos = vehicle.images.length;
 
   return (
@@ -342,18 +388,7 @@ function Card({ vehicle, position, onFocus }: CardProps) {
       onFocus={onFocus}
       className="group block"
     >
-      {/* The frame stays put; the photo eases up inside it. */}
-      <div className="overflow-hidden">
-        <Frame
-          image={vehicle.images[0]}
-          ratio="4 / 3"
-          fit="cover"
-          sizes={SIZES}
-          className="transition-transform duration-[600ms] ease-out motion-safe:group-hover:scale-[1.03] motion-safe:group-focus-visible:scale-[1.03]"
-        />
-      </div>
-
-      <div className="flex h-10 items-center justify-between gap-4 border-b border-line transition-colors duration-300 group-hover:border-line-strong">
+      <div className="flex h-10 max-w-[26rem] items-center justify-between gap-4 pr-6">
         <span className="t-label text-t3">{position}</span>
         {vehicle.current && (
           <span className="t-label flex items-center gap-2 text-t1">
@@ -363,13 +398,44 @@ function Card({ vehicle, position, onFocus }: CardProps) {
         )}
       </div>
 
-      <h3 className="t-h4 mt-3">{vehicle.name}</h3>
-      <p className="t-data mt-1 text-t3">{vehicle.period}</p>
-      {/* Two lines reserved so the photo counts line up across cards. */}
-      <p className="t-small mt-2 min-h-[2.625rem] text-t2">{vehicle.notes}</p>
-      <p className="t-label mt-3 text-t3">
-        {photos} {photos === 1 ? 'photo' : 'photos'}
-      </p>
+      {/* Full width of the bay, so the ground line meets the next car's. */}
+      {profile && <CarProfile profile={profile} roll={roll} gap={gap} />}
+
+      <div className="max-w-[26rem] pr-6">
+        {profile && (
+          <p className="t-data -mt-1 whitespace-nowrap text-t3">
+            WB {mm(profile.wheelbase)} · L {mm(profile.length)} · H {mm(profile.height)} mm
+          </p>
+        )}
+
+        <div
+          className={`mt-5 flex border-t border-line pt-4 transition-colors duration-300 group-hover:border-line-strong ${
+            stacked ? 'flex-col gap-4' : 'items-start justify-between gap-6'
+          }`}
+        >
+          <div className="min-w-0">
+            <h3 className="t-h4">{vehicle.name}</h3>
+            <p className="t-data mt-1 text-t3">{vehicle.period}</p>
+            <p className="t-small mt-2 text-t2">{vehicle.notes}</p>
+          </div>
+
+          <div className={stacked ? 'flex items-end gap-3' : 'w-28 flex-none'}>
+            {/* The frame stays put; the photo eases up inside it. */}
+            <div className={`overflow-hidden ${stacked ? 'w-24 flex-none' : ''}`}>
+              <Frame
+                image={vehicle.images[0]}
+                ratio="4 / 3"
+                fit="cover"
+                sizes="112px"
+                className="transition-transform duration-[600ms] ease-out motion-safe:group-hover:scale-[1.05] motion-safe:group-focus-visible:scale-[1.05]"
+              />
+            </div>
+            <p className={`t-label text-t3 ${stacked ? '' : 'mt-2'}`}>
+              {photos} {photos === 1 ? 'photo' : 'photos'}
+            </p>
+          </div>
+        </div>
+      </div>
     </InspectorLink>
   );
 }
